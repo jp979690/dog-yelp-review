@@ -22,8 +22,13 @@ def main() -> None:
     directory = os.path.dirname(OUTPUT_PATH)
     if directory:
         os.makedirs(directory, exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
-        handle.write(line + "\n")
+    try:
+        with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
+            handle.write(line + "\n")
+    except OSError:
+        # Local runs without a writable /output still show the review.
+        with open("entry.txt", "w", encoding="utf-8") as handle:
+            handle.write(line + "\n")
 
 
 if __name__ == "__main__":
